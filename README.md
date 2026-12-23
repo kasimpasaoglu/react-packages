@@ -1,4 +1,4 @@
-# react-autotable
+# react-packages
 
 Monorepo for two npm packages. Work in progress, not published yet.
 
