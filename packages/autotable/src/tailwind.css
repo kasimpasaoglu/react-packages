@@ -1,0 +1,10 @@
+/*
+ * For apps that use Tailwind CSS 4; covers the inputs too:
+ *
+ *    @import 'tailwindcss';
+ *    @import '@kasimpasaoglu/react-autotable/tailwind.css';
+ *
+ * Colours come from the shadcn/ui variables; an app without them also imports `theme.css`.
+ */
+@import '@kasimpasaoglu/react-inputs/tailwind.css';
+@source './';

@@ -1,0 +1,11 @@
+@import 'tailwindcss' source(none);
+@import '../packages/inputs/src/tailwind.css';
+@import '../packages/inputs/src/theme.css';
+@source '../packages/autotable/src';
+@source '.';
+
+@custom-variant dark (&:is(.dark *));
+
+body {
+   @apply bg-background text-foreground;
+}

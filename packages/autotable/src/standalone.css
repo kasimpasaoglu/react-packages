@@ -1,0 +1,3 @@
+/* Source of `dist/styles.css`: the finished CSS of the grid and its inputs for apps without Tailwind. Not published. */
+@import '../../inputs/src/standalone.css';
+@source './';

@@ -1,0 +1,34 @@
+/*
+ * For apps that use Tailwind CSS 4:
+ *
+ *    @import 'tailwindcss';
+ *    @import '@kasimpasaoglu/react-inputs/tailwind.css';
+ *
+ * Tailwind generates the classes of the components together with those of the app. Colours come from the shadcn/ui
+ * variables (`--primary`, `--muted`, `--border`…); an app without them also imports `theme.css`.
+ */
+@import 'tw-animate-css';
+@source './';
+
+@custom-variant field-float (&:where([data-slot='input-box']:is(:focus-within, [data-filled='true'], :has(input[placeholder]:not(:placeholder-shown)), :has(input:autofill), :has([aria-expanded='true'])) *));
+@custom-variant field-active (&:where([data-slot='input-box']:is(:focus-within, :has([aria-expanded='true'])) *));
+@custom-variant field-hover (&:where([data-slot='input-box']:hover:not(:focus-within, :has([aria-expanded='true'])) *));
+@custom-variant data-horizontal (&:where([data-orientation='horizontal']));
+@custom-variant data-vertical (&:where([data-orientation='vertical']));
+
+@utility no-scrollbar {
+   scrollbar-width: none;
+   &::-webkit-scrollbar {
+      display: none;
+   }
+}
+
+/* Colours that shadcn/ui does not have; each falls back to one it has. */
+@theme inline {
+   /* Highlights: active filter, selected card, drag marker. */
+   --color-signal: var(--signal, var(--primary));
+   --color-signal-foreground: var(--signal-foreground, var(--primary-foreground));
+   --color-signal-subtle: var(--signal-subtle, var(--accent));
+   /* Background of the input boxes. */
+   --color-input-surface: var(--input-surface, transparent);
+}

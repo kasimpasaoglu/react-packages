@@ -1,0 +1,43 @@
+{
+   "name": "@kasimpasaoglu/react-autotable",
+   "version": "0.0.0",
+   "private": true,
+   "description": "Data grid component for React with sorting, filtering, pagination and user-adjustable columns.",
+   "license": "MIT",
+   "type": "module",
+   "files": [
+      "dist"
+   ],
+   "exports": {
+      ".": {
+         "types": "./dist/index.d.ts",
+         "import": "./dist/index.js"
+      },
+      "./styles.css": "./dist/styles.css",
+      "./tailwind.css": "./dist/tailwind.css",
+      "./theme.css": "./dist/theme.css"
+   },
+   "publishConfig": {
+      "access": "public"
+   },
+   "scripts": {
+      "build": "vite build && tsc -p tsconfig.build.json && cp src/tailwind.css src/theme.css dist && tailwindcss -i src/standalone.css -o dist/styles.css --minify"
+   },
+   "dependencies": {
+      "@base-ui/react": "^1.9.0",
+      "@kasimpasaoglu/react-inputs": "^0.0.0",
+      "@tanstack/react-table": "^9.3.1",
+      "class-variance-authority": "^0.7.1",
+      "cn": "^0.4.0",
+      "dayjs": "^1.11.23",
+      "lucide-react": "^1.56.0"
+   },
+   "peerDependencies": {
+      "@tanstack/react-query": "^5.104.2",
+      "react": "^19.0.0",
+      "react-dom": "^19.0.0"
+   },
+   "sideEffects": [
+      "*.css"
+   ]
+}

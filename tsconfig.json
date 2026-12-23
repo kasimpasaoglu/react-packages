@@ -1,0 +1,42 @@
+{
+   "compilerOptions": {
+      "target": "es2023",
+      "lib": [
+         "ES2023",
+         "DOM"
+      ],
+      "module": "esnext",
+      "moduleResolution": "bundler",
+      "resolveJsonModule": true,
+      "allowImportingTsExtensions": true,
+      "types": [
+         "vite/client",
+         "node"
+      ],
+      "jsx": "react-jsx",
+      "strict": true,
+      "noEmit": true,
+      "skipLibCheck": true,
+      "verbatimModuleSyntax": true,
+      "erasableSyntaxOnly": true,
+      "noUnusedLocals": true,
+      "noUnusedParameters": true,
+      "paths": {
+         "@kasimpasaoglu/react-inputs": [
+            "./packages/inputs/src/index.ts"
+         ],
+         "@kasimpasaoglu/react-inputs/internal": [
+            "./packages/inputs/src/internal.ts"
+         ],
+         "@kasimpasaoglu/react-autotable": [
+            "./packages/autotable/src/index.ts"
+         ]
+      }
+   },
+   "include": [
+      "packages/*/src",
+      "packages/*/vite.config.ts",
+      "demo",
+      "vite.library.ts"
+   ]
+}

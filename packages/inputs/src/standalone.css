@@ -1,0 +1,67 @@
+/* Source of `dist/styles.css`: the finished CSS for apps without Tailwind. Not published itself. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './tailwind.css';
+@import './theme.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+   --text-xs: 0.6875rem;
+   --text-xs--line-height: calc(16 / 11);
+   --text-sm: 0.8125rem;
+   --text-sm--line-height: calc(20 / 13);
+   --text-base: 0.9375rem;
+   --text-base--line-height: calc(24 / 15);
+}
+
+/* Tailwind's reset, limited to the components (they all carry `data-slot`) so the rest of the page keeps its look. */
+@layer base {
+   :where([data-slot], [data-slot] *),
+   :where([data-slot], [data-slot] *)::before,
+   :where([data-slot], [data-slot] *)::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid var(--border);
+   }
+
+   :where([data-slot], [data-slot] *):where(button, input, textarea) {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      border-radius: 0;
+      background-color: transparent;
+      opacity: 1;
+   }
+
+   :where([data-slot], [data-slot] *):where(button) {
+      appearance: button;
+   }
+
+   :where([data-slot], [data-slot] *)::placeholder {
+      opacity: 1;
+      color: color-mix(in oklab, currentcolor 50%, transparent);
+   }
+
+   :where([data-slot], [data-slot] *):where(h1, h2, h3, h4, h5, h6) {
+      font-size: inherit;
+      font-weight: inherit;
+   }
+
+   :where([data-slot], [data-slot] *):where(ol, ul) {
+      list-style: none;
+   }
+
+   :where([data-slot], [data-slot] *):where(table) {
+      text-indent: 0;
+      border-color: inherit;
+      border-collapse: collapse;
+   }
+
+   :where([data-slot], [data-slot] *):where(svg, img) {
+      display: block;
+      vertical-align: middle;
+   }
+}

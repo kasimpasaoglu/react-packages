@@ -1,0 +1,46 @@
+{
+   "name": "@kasimpasaoglu/react-inputs",
+   "version": "0.0.0",
+   "private": true,
+   "description": "Form inputs for React: date range picker, range slider, selects and text inputs.",
+   "license": "MIT",
+   "type": "module",
+   "files": [
+      "dist"
+   ],
+   "exports": {
+      ".": {
+         "types": "./dist/index.d.ts",
+         "import": "./dist/index.js"
+      },
+      "./internal": {
+         "types": "./dist/internal.d.ts",
+         "import": "./dist/internal.js"
+      },
+      "./styles.css": "./dist/styles.css",
+      "./tailwind.css": "./dist/tailwind.css",
+      "./theme.css": "./dist/theme.css"
+   },
+   "publishConfig": {
+      "access": "public"
+   },
+   "scripts": {
+      "build": "vite build && tsc -p tsconfig.build.json && cp src/tailwind.css src/theme.css dist && tailwindcss -i src/standalone.css -o dist/styles.css --minify"
+   },
+   "dependencies": {
+      "@base-ui/react": "^1.9.0",
+      "class-variance-authority": "^0.7.1",
+      "cn": "^0.4.0",
+      "dayjs": "^1.11.23",
+      "lucide-react": "^1.56.0",
+      "react-day-picker": "^10.0.2",
+      "tw-animate-css": "^1.5.0"
+   },
+   "peerDependencies": {
+      "react": "^19.0.0",
+      "react-dom": "^19.0.0"
+   },
+   "sideEffects": [
+      "*.css"
+   ]
+}
