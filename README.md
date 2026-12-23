@@ -13,8 +13,6 @@ and dark mode.
 The grid uses the inputs for its filters, and npm installs them along with it. If you only need the inputs, install only
 `react-inputs`.
 
-Not published on npm yet.
-
 ## Development
 
 ```sh
