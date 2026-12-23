@@ -13,6 +13,26 @@ const [range, setRange] = useState<DateRangeValue>({ startDate: null, endDate: n
 <DateRangePicker label="Created" value={range} onChange={setRange} />;
 ```
 
+## Passwords
+
+`<TextInput type="password" />` has a show / hide button (`revealable={false}` removes it) and warns while Caps Lock is on.
+
+## With a form library
+
+The inputs do not know about forms; pass the parts of the field. With TanStack Form:
+
+```tsx
+<TextInput
+   label="Password"
+   type="password"
+   name={field.name}
+   value={field.state.value}
+   onChange={(event) => field.handleChange(event.target.value)}
+   onBlur={field.handleBlur}
+   errors={field.state.meta.errors}
+/>
+```
+
 ## Styles
 
 - Without Tailwind: `import '@kasimpasaoglu/react-inputs/styles.css'`

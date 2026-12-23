@@ -18,6 +18,9 @@ export type InputsMessages = {
    today: string;
    thisWeek: string;
    thisMonth: string;
+   showPassword: string;
+   hidePassword: string;
+   capsLockOn: string;
 };
 
 /** Texts and formats of the inputs. Start from `en` or `tr` and override what differs. */
@@ -48,6 +51,9 @@ export const en: InputsLocale = {
       today: 'Today',
       thisWeek: 'This week',
       thisMonth: 'This month',
+      showPassword: 'Show password',
+      hidePassword: 'Hide password',
+      capsLockOn: 'Caps Lock is on.',
    },
 };
 
@@ -67,5 +73,8 @@ export const tr: InputsLocale = {
       today: 'Bugün',
       thisWeek: 'Bu hafta',
       thisMonth: 'Bu ay',
+      showPassword: 'Şifreyi göster',
+      hidePassword: 'Şifreyi gizle',
+      capsLockOn: 'Caps Lock açık.',
    },
 };

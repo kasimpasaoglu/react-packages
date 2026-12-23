@@ -1,10 +1,13 @@
 import {
+   ArrowBigUpIcon,
    CalendarIcon,
    CheckIcon,
    ChevronDownIcon,
    ChevronLeftIcon,
    ChevronRightIcon,
    ChevronUpIcon,
+   EyeIcon,
+   EyeOffIcon,
    XIcon,
 } from 'lucide-react';
 import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
@@ -15,12 +18,15 @@ export type IconComponent = ComponentType<{ className?: string }>;
 
 export type InputIcons = {
    calendar: IconComponent;
+   capsLock: IconComponent;
    check: IconComponent;
    chevronDown: IconComponent;
    chevronLeft: IconComponent;
    chevronRight: IconComponent;
    chevronUp: IconComponent;
    close: IconComponent;
+   hidePassword: IconComponent;
+   showPassword: IconComponent;
 };
 
 type InputsConfig = { locale: InputsLocale; icons: InputIcons };
@@ -29,12 +35,15 @@ const InputsContext = createContext<InputsConfig>({
    locale: en,
    icons: {
       calendar: CalendarIcon,
+      capsLock: ArrowBigUpIcon,
       check: CheckIcon,
       chevronDown: ChevronDownIcon,
       chevronLeft: ChevronLeftIcon,
       chevronRight: ChevronRightIcon,
       chevronUp: ChevronUpIcon,
       close: XIcon,
+      hidePassword: EyeOffIcon,
+      showPassword: EyeIcon,
    },
 });
 
