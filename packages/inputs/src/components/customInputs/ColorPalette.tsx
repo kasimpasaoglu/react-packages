@@ -1,8 +1,8 @@
 import { Slider } from '@base-ui/react/slider';
 import { useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useInputsConfig } from '../../lib/config';
-import { formatColor, parseColor, type ColorFormat, type Hsv } from '../../lib/utils/color';
 import { cn } from '../../lib/utils';
+import { formatColor, parseColor, type ColorFormat, type Hsv } from '../../lib/utils/color';
 
 type ColorPaletteProps = {
    value: string;
@@ -102,7 +102,7 @@ export const ColorPalette = ({ value, onChange, format }: ColorPaletteProps) => 
                >
                   <Slider.Thumb
                      aria-label={locale.inputs.colorHue}
-                     className={cn(thumbClassName, 'has-[:focus-visible]:ring-3')}
+                     className={cn(thumbClassName, 'has-focus-visible:ring-3')}
                      style={{ backgroundColor: `hsl(${color.h} 100% 50%)` }}
                   />
                </Slider.Track>
