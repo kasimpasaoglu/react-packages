@@ -11,6 +11,7 @@ import {
    type DataGridOptionsInputProps,
    type RowAction,
 } from '@kasimpasaoglu/react-autotable';
+import { ColorInput, DateRangePicker, type ColorFormat, type DateRangeValue } from '@kasimpasaoglu/react-inputs';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -159,6 +160,35 @@ const CursorGrid = () => {
    );
 };
 
+const ColorField = ({ format }: { format: ColorFormat }) => {
+   const [color, setColor] = useState('');
+   const [errors, setErrors] = useState<{ message: string }[]>([]);
+   return (
+      <ColorInput
+         label={`Color (${format})`}
+         format={format}
+         value={color}
+         onChange={setColor}
+         onBlur={() => setErrors(color === '' ? [{ message: 'Required' }] : [])}
+         errors={errors}
+         description={`Value: ${color || '-'}`}
+      />
+   );
+};
+
+const Inputs = () => {
+   const [range, setRange] = useState<DateRangeValue>({ startDate: null, endDate: null });
+   return (
+      <form className="flex max-w-sm flex-col gap-5">
+         <ColorField format="hex" />
+         <ColorField format="rgb" />
+         <ColorField format="hsl" />
+         <ColorInput label="Disabled" disabled size="sm" value="#3b82f6" onChange={() => {}} />
+         <DateRangePicker label="Created" value={range} onChange={setRange} />
+      </form>
+   );
+};
+
 const StarIcon = ({ className }: { className?: string }) => (
    <span className={className} aria-hidden>
       ★
@@ -168,6 +198,7 @@ const StarIcon = ({ className }: { className?: string }) => (
 export const App = () => {
    const [turkish, setTurkish] = useState(false);
    const [cursor, setCursor] = useState(false);
+   const [inputs, setInputs] = useState(false);
    const [customIcon, setCustomIcon] = useState(false);
 
    return (
@@ -186,8 +217,12 @@ export const App = () => {
                <button type="button" onClick={() => setCustomIcon(!customIcon)}>
                   Toggle custom icon
                </button>
+               <button type="button" onClick={() => setInputs(!inputs)}>
+                  Toggle inputs
+               </button>
             </div>
-            {cursor ? <CursorGrid /> : <ClientGrid />}
+            {inputs && <Inputs />}
+            {!inputs && (cursor ? <CursorGrid /> : <ClientGrid />)}
          </main>
       </DataGridProvider>
    );

@@ -21,6 +21,12 @@ export type InputsMessages = {
    showPassword: string;
    hidePassword: string;
    capsLockOn: string;
+   openColorPalette: string;
+   /** Screen reader names of the two controls of the `ColorInput` palette. */
+   colorShade: string;
+   colorHue: string;
+   /** Screen reader text of the shade: saturation and brightness in percent. */
+   colorShadeValue: (saturation: number, brightness: number) => string;
 };
 
 /** Texts and formats of the inputs. Start from `en` or `tr` and override what differs. */
@@ -54,6 +60,10 @@ export const en: InputsLocale = {
       showPassword: 'Show password',
       hidePassword: 'Hide password',
       capsLockOn: 'Caps Lock is on.',
+      openColorPalette: 'Open color palette',
+      colorShade: 'Shade',
+      colorHue: 'Hue',
+      colorShadeValue: (saturation, brightness) => `Saturation ${saturation}%, brightness ${brightness}%`,
    },
 };
 
@@ -76,5 +86,9 @@ export const tr: InputsLocale = {
       showPassword: 'Şifreyi göster',
       hidePassword: 'Şifreyi gizle',
       capsLockOn: 'Caps Lock açık.',
+      openColorPalette: 'Renk paletini aç',
+      colorShade: 'Renk tonu',
+      colorHue: 'Ana renk',
+      colorShadeValue: (saturation, brightness) => `Doygunluk %${saturation}, parlaklık %${brightness}`,
    },
 };

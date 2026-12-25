@@ -16,4 +16,5 @@ export const ChevronDownIcon = configuredIcon('chevronDown');
 export const ChevronLeftIcon = configuredIcon('chevronLeft');
 export const ChevronRightIcon = configuredIcon('chevronRight');
 export const ChevronUpIcon = configuredIcon('chevronUp');
+export const PaletteIcon = configuredIcon('palette');
 export const XIcon = configuredIcon('close');

@@ -8,7 +8,7 @@ and dark mode.
 | Package | What it is | Guide |
 | ------- | ---------- | ----- |
 | `@kasimpasaoglu/react-autotable` | Data grid: sorting, column filters, pagination, row selection, columns the user can move, resize and hide | [Read the guide](packages/autotable/README.md) |
-| `@kasimpasaoglu/react-inputs` | Form inputs: text, password, number, selects, checkbox, date range, number range | [Read the guide](packages/inputs/README.md) |
+| `@kasimpasaoglu/react-inputs` | Form inputs: text, password, number, selects, checkbox, colour, date range, number range | [Read the guide](packages/inputs/README.md) |
 
 The grid uses the inputs for its filters, and npm installs them along with it. If you only need the inputs, install only
 `react-inputs`.
@@ -23,7 +23,7 @@ npm run build      # writes dist/ in both packages
 ```
 
 - `packages/inputs`, `packages/autotable`: the packages. Only what `src/index.ts` exports is public.
-- `demo`: a page that shows the grid in `client` and `cursor` mode.
+- `demo`: a page that shows the grid in `client` and `cursor` mode, and `ColorInput`.
 
 To try the packages in another project before publishing, build and pack them, then install the `.tgz` files there:
 

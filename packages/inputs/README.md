@@ -1,7 +1,7 @@
 # @kasimpasaoglu/react-inputs
 
 Form inputs for React 19 with a floating label, description and error text: text, password, number, select, multi-select,
-searchable select, checkbox, date range and number range. They work with any form library, with or without Tailwind CSS.
+searchable select, checkbox, colour, date range and number range. They work with any form library, with or without Tailwind CSS.
 
 - [Setup](#setup)
 - [First input](#first-input)
@@ -162,6 +162,26 @@ const [accepted, setAccepted] = useState(false);
 It uses `checked` instead of `value`. `label` can be any content; without one, give the box a name for screen readers with
 `ariaLabel`. `indeterminate` draws a minus sign, for "some of the group are checked".
 
+### ColorInput
+
+```tsx
+const [color, setColor] = useState('');
+
+<ColorInput label="Colour" value={color} onChange={setColor} />;
+```
+
+The user types a colour or picks one from the palette behind the button on the right. The value is a string, `''` when the
+box is empty.
+
+| Prop          | Type                      | Notes                                                                 |
+| ------------- | ------------------------- | --------------------------------------------------------------------- |
+| `format`      | `'hex' \| 'rgb' \| 'hsl'` | `#3b82f6` (default), `rgb(59, 130, 246)` or `hsl(217, 91%, 60%)`      |
+| `placeholder` | `string`                  | Shown on focus; an example in the chosen format when omitted          |
+
+Any of the three formats can be typed, also `3b82f6` and `#38f`; the text is converted to `format` when the user leaves the
+box. `onChange` runs on every key, so the value can be unfinished or invalid text: validate it on blur, as with
+`TextInput`. Transparency and colour names (`red`) are not supported.
+
 ### DateRangePicker
 
 ```tsx
@@ -266,7 +286,7 @@ Replace any icon with a component that accepts `className`:
 ```
 
 Names: `calendar`, `capsLock`, `check`, `chevronDown`, `chevronLeft`, `chevronRight`, `chevronUp`, `close`,
-`hidePassword`, `showPassword`.
+`hidePassword`, `palette`, `showPassword`.
 
 ## Colours and dark mode
 

@@ -8,6 +8,7 @@ import {
    ChevronUpIcon,
    EyeIcon,
    EyeOffIcon,
+   PaletteIcon,
    XIcon,
 } from 'lucide-react';
 import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
@@ -26,6 +27,7 @@ export type InputIcons = {
    chevronUp: IconComponent;
    close: IconComponent;
    hidePassword: IconComponent;
+   palette: IconComponent;
    showPassword: IconComponent;
 };
 
@@ -43,6 +45,7 @@ const InputsContext = createContext<InputsConfig>({
       chevronUp: ChevronUpIcon,
       close: XIcon,
       hidePassword: EyeOffIcon,
+      palette: PaletteIcon,
       showPassword: EyeIcon,
    },
 });

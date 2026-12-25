@@ -1,7 +1,7 @@
 {
    "name": "@kasimpasaoglu/react-inputs",
    "version": "0.1.0",
-   "description": "Form inputs for React: date range picker, range slider, selects and text inputs.",
+   "description": "Form inputs for React: color picker, date range picker, range slider, selects and text inputs.",
    "license": "MIT",
    "repository": {
       "type": "git",
